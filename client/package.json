@@ -1,6 +1,11 @@
 {
   "name": "client",
-  "version": "0.0.0",
+  "version": "0.0.1",
+  "description": "",
+  "author": "",
+  "private": true,
+  "packageManager": "npm@12.2.1",
+  "license": "UNLICENSED",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -12,8 +17,6 @@
     "lint": "ng lint && stylelint \"src/**/*.scss\"",
     "lint:fix": "ng lint --fix && stylelint \"src/**/*.scss\" --fix"
   },
-  "private": true,
-  "packageManager": "npm@12.2.1",
   "dependencies": {
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
