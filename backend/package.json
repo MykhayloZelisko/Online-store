@@ -35,7 +35,7 @@
     "@nestjs/observe": "^0.3.30",
     "@nestjs/platform-node": "^12.6.3",
     "cross-env": "^10.1.0",
-    "graphql": "^16.15.0",
+    "graphql": "^17.1.0",
     "mongoose": "^9.13.2",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
