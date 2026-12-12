@@ -1,0 +1,33 @@
+{
+  "name": "online-store",
+  "version": "0.0.1",
+  "description": "",
+  "author": "",
+  "private": true,
+  "license": "UNLICENSED",
+  "workspaces": [
+    "client",
+    "backend"
+  ],
+  "packageManager": "npm@12.2.1",
+  "scripts": {
+    "build": "npm run build:client && npm run build:backend",
+    "build:backend": "npm run build --workspace=backend",
+    "build:client": "npm run build --workspace=client",
+    "start:backend": "npm run start:dev --workspace=backend",
+    "start:client": "npm run start --workspace=client",
+    "start:prod": "npm run start:prod --workspace=backend",
+    "lint": "npm run lint:client && npm run lint:backend",
+    "lint:backend": "npm run lint --workspace=backend",
+    "lint:client": "npm run lint --workspace=client",
+    "lint:fix": "npm run lint:fix:client && npm run lint:fix:backend",
+    "lint:fix:backend": "npm run lint:fix --workspace=backend",
+    "lint:fix:client": "npm run lint:fix --workspace=client",
+    "format": "npm run format:client && npm run format:backend",
+    "format:backend": "npm run format --workspace=backend",
+    "format:client": "npm run format --workspace=client",
+    "test": "npm run test:backend && npm run test:client",
+    "test:backend": "npm run test --workspace=backend",
+    "test:client": "npm run test --workspace=client"
+  }
+}

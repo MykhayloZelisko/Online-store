@@ -1,10 +1,13 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule, ObserveInstrument } from './app.module.js';
-import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';
+import {
+  type NestNodeApplication,
+  NodeAdapter,
+  type NodeRequest,
+  type NodeResponse,
+} from '@nestjs/platform-node';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { NodeRequest, NodeResponse } from '@nestjs/platform-node';
-
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestNodeApplication>(
