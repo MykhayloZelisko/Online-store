@@ -60,10 +60,7 @@ module.exports = defineConfig([
       '@typescript-eslint/explicit-function-return-type': 'error',
       '@typescript-eslint/no-mixed-enums': 'error',
       '@typescript-eslint/prefer-optional-chain': 'error',
-      '@typescript-eslint/no-unused-vars': [
-        'error',
-        { argsIgnorePattern: '^_' },
-      ],
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/naming-convention': [
         'error',
         {
@@ -119,18 +116,10 @@ module.exports = defineConfig([
       ],
       '@stylistic/comma-spacing': 'error',
       '@stylistic/no-extra-semi': 'error',
-      '@stylistic/quotes': [
-        'error',
-        'single',
-        { allowTemplateLiterals: 'always' },
-      ],
+      '@stylistic/quotes': ['error', 'single', { allowTemplateLiterals: 'always' }],
       '@stylistic/function-call-spacing': 'error',
       '@stylistic/keyword-spacing': 'error',
-      '@stylistic/lines-between-class-members': [
-        'error',
-        'always',
-        { exceptAfterOverload: false },
-      ],
+      '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterOverload: false }],
       '@stylistic/space-before-blocks': 'error',
       '@stylistic/semi': 'error',
       '@stylistic/space-before-function-paren': [
@@ -141,7 +130,9 @@ module.exports = defineConfig([
       '@stylistic/list-style': [
         'error',
         {
+          empty: 'never',
           overrides: {
+            '()': 'off',
             '{}': {
               singleLine: {
                 spacing: 'always',
@@ -174,10 +165,7 @@ module.exports = defineConfig([
   },
   {
     files: ['**/*.html'],
-    extends: [
-      angular.configs.templateRecommended,
-      angular.configs.templateAccessibility,
-    ],
+    extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {
       'prettier/prettier': ['warn'],
       '@angular-eslint/template/click-events-have-key-events': 'off',

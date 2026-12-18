@@ -3,16 +3,21 @@ import { createObserveModule } from '@nestjs/observe';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { GraphQLModule } from '@nestjs/graphql';
+import { type NodeRequest, type NodeResponse } from '@nestjs/platform-node';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'node:path';
-import { AppResolver } from './app.resolver.js';
+import { AuthModule } from './auth/auth.module.js';
+import { UsersModule } from './users/users.module.js';
+import { CommonModule } from './common/common.module.js';
+import { RolesModule } from './roles/roles.module.js';
+import { AuthenticationModule } from '@nestjs/authentication';
+import { AuthorizationModule } from '@nestjs/authorization';
+import { RedisModule } from './redis/redis.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    // Distributed tracing, auto-correlated logs, request/job metrics, error
-    // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com
     ObserveModule.forRoot({
       appKey: 'YOUR_APP_KEY',
       appSecret: 'YOUR_APP_SECRET',
@@ -29,8 +34,24 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       driver: ApolloDriver,
       autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
       sortSchema: true,
+      context: ({ req, res }: { req: NodeRequest; res: NodeResponse }) => ({
+        req,
+        res,
+      }),
+      fieldResolverEnhancers: ['guards', 'interceptors'],
     }),
+    AuthenticationModule.forRoot({
+      session: {
+        absoluteTtl: '14d',
+        idleTtl: '3d',
+      },
+    }),
+    AuthorizationModule.forRoot(),
+    AuthModule,
+    UsersModule,
+    CommonModule,
+    RolesModule,
+    RedisModule,
   ],
-  providers: [AppResolver],
 })
 export class AppModule {}
