@@ -85,11 +85,7 @@ export default defineConfig({
     '@typescript-eslint/no-magic-numbers': [
       'error',
       {
-        ignore: [
-          -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 24, 30, 32, 50, 60,
-          100, 200, 254, 255, 300, 365, 465, 500, 503, 1000, 1024, 3000, 3600,
-          6379, 10003, 10007, 10013, 100000, 999999,
-        ],
+        ignore: [0, 1, 2, 7, 8, 9, 128, 200, 254, 3000, 11000],
       },
     ],
     '@typescript-eslint/no-shadow': 'error',
@@ -105,11 +101,7 @@ export default defineConfig({
     ],
     '@typescript-eslint/no-useless-constructor': 'error',
     '@typescript-eslint/no-non-null-assertion': 'error',
-    '@stylistic/quotes': [
-      'error',
-      'single',
-      { allowTemplateLiterals: 'always' },
-    ],
+    '@stylistic/quotes': ['error', 'single', { allowTemplateLiterals: 'always' }],
     '@typescript-eslint/no-empty-function': [
       'error',
       {
@@ -118,11 +110,7 @@ export default defineConfig({
     ],
     '@stylistic/function-call-spacing': 'error',
     '@stylistic/keyword-spacing': 'error',
-    '@stylistic/lines-between-class-members': [
-      'error',
-      'always',
-      { exceptAfterOverload: false },
-    ],
+    '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterOverload: false }],
     '@stylistic/space-before-blocks': 'error',
     '@stylistic/semi': 'error',
     '@stylistic/space-before-function-paren': [
@@ -133,7 +121,9 @@ export default defineConfig({
     '@stylistic/list-style': [
       'error',
       {
+        empty: 'never',
         overrides: {
+          '()': 'off',
           '{}': {
             singleLine: {
               spacing: 'always',

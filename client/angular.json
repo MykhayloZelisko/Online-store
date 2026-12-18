@@ -15,7 +15,6 @@
           "style": "scss",
           "type": "component",
           "addTypeToClassName": true,
-          "changeDetection": "OnPush"
         },
         "@schematics/angular:directive": {
           "type": "directive",
