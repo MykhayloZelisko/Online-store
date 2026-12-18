@@ -1,4 +1,5 @@
 import { Test, type TestingModule } from '@nestjs/testing';
+import { ConfigService } from '@nestjs/config';
 import { RedisService } from './redis.service.js';
 
 describe('RedisService', () => {
@@ -6,7 +7,15 @@ describe('RedisService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [RedisService],
+      providers: [
+        RedisService,
+        {
+          provide: ConfigService,
+          useValue: {
+            getOrThrow: vi.fn().mockReturnValue('redis://localhost:6379'),
+          },
+        },
+      ],
     }).compile();
 
     service = module.get<RedisService>(RedisService);

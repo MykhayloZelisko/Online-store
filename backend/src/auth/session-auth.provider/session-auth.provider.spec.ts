@@ -1,12 +1,32 @@
 import { Test, type TestingModule } from '@nestjs/testing';
-import { SessionAuthProvider } from './session-auth.provider';
+import { AuthenticationRegistry, SessionService } from '@nestjs/authentication';
+import { UsersService } from '../../users/users.service.js';
+import { SessionAuthProvider } from './session-auth.provider.js';
 
 describe('SessionAuthProvider', () => {
   let provider: SessionAuthProvider;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [SessionAuthProvider],
+      providers: [
+        SessionAuthProvider,
+        {
+          provide: UsersService,
+          useValue: {
+            getUserById: vi.fn(),
+          },
+        },
+        {
+          provide: AuthenticationRegistry,
+          useValue: {
+            registerProvider: vi.fn(),
+          },
+        },
+        {
+          provide: SessionService,
+          useValue: {},
+        },
+      ],
     }).compile();
 
     provider = module.get<SessionAuthProvider>(SessionAuthProvider);
